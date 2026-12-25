@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Mi Vida — 24 de Diciembre</title>
+  <meta name="description" content="Una pequeña carta pixel art escrita con todo mi amor para ti." />
+
+  <!-- Vista previa bonita al compartir por WhatsApp o redes -->
+  <meta property="og:title" content="Para Mi Vida ❤️ — 24 de Diciembre" />
+  <meta property="og:description" content="Tienes una carta especial esperando a ser abierta." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon de corazón pixel art -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23D94452' d='M2 0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1z'/%3E%3Cpath fill='%23FF9AA2' d='M2 1h1v1H2zm-1 1h1v1H1z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Fuentes estilo pixel art con soporte completo para español (tildes, ñ, ¡!) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo pixelado de nieve, estrellitas y corazones -->
+  <canvas id="pixel-sky" aria-hidden="true"></canvas>
+
+  <!-- Barra superior minimalista con controles -->
+  <header class="top-controls">
+    <button
+      id="music-toggle"
+      class="pixel-chip"
+      type="button"
+      aria-pressed="false"
+      title="Activar o pausar música cajita 8-bit"
+    >
+      <span class="chip-icon" aria-hidden="true">♪</span>
+      <span class="chip-label">Música: OFF</span>
+    </button>
+
+    <button
+      id="theme-toggle"
+      class="pixel-chip"
+      type="button"
+      aria-pressed="false"
+      title="Cambiar entre ambiente cálido y noche navideña"
+    >
+      <span class="chip-icon" aria-hidden="true">☾</span>
+      <span class="chip-label">Noche</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- ESTADO 1: Pergamino enrollado y sellado (inspirado en el pergamino horizontal) -->
+    <section id="sealed-view" class="sealed-view" aria-label="Carta cerrada">
+      <p class="pixel-badge">★ 24 DE DICIEMBRE ★</p>
+      <h1 class="sealed-title">Tienes una carta</h1>
+
+      <button
+        id="open-scroll-btn"
+        class="sealed-scroll-btn"
+        type="button"
+        aria-label="Abrir la carta de amor"
+      >
+        <svg
+          class="sealed-scroll-svg"
+          viewBox="0 0 64 36"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <!-- Sombra suave pixelada -->
+          <rect x="6" y="33" width="52" height="2" fill="rgba(75, 32, 24, 0.14)" />
+          <rect x="8" y="35" width="48" height="1" fill="rgba(75, 32, 24, 0.08)" />
+
+          <!-- Cuerpo central del pergamino enrollado -->
+          <rect x="13" y="8" width="38" height="20" fill="#F0A382" />
+          <!-- Muescas pixeladas arriba y abajo -->
+          <rect x="16" y="7" width="8" height="1" fill="#F0A382" />
+          <rect x="26" y="7" width="11" height="1" fill="#F0A382" />
+          <rect x="40" y="7" width="8" height="1" fill="#F0A382" />
+          <rect x="15" y="28" width="10" height="1" fill="#F0A382" />
+          <rect x="28" y="28" width="9" height="1" fill="#F0A382" />
+          <rect x="41" y="28" width="8" height="1" fill="#F0A382" />
+
+          <!-- Sombra interna junto a los rollos -->
+          <rect x="13" y="8" width="2" height="20" fill="#D98766" />
+          <rect x="49" y="8" width="2" height="20" fill="#D98766" />
+          <rect x="15" y="26" width="34" height="2" fill="#E39372" />
+
+          <!-- Rollo izquierdo (melocotón claro) -->
+          <rect x="5" y="5" width="8" height="25" fill="#FFD1B8" />
+          <rect x="6" y="4" width="6" height="1" fill="#FFD1B8" />
+          <rect x="4" y="7" width="1" height="21" fill="#FFD1B8" />
+          <rect x="5" y="6" width="2" height="22" fill="#FFE3D3" />
+          <!-- Espiral inferior izquierda -->
+          <rect x="5" y="28" width="8" height="4" fill="#C96D51" />
+          <rect x="6" y="29" width="5" height="2" fill="#A65038" />
+          <rect x="8" y="29" width="2" height="1" fill="#F0A382" />
+          <rect x="6" y="32" width="6" height="1" fill="#C96D51" />
+
+          <!-- Rollo derecho (melocotón claro) -->
+          <rect x="51" y="5" width="8" height="25" fill="#FFD1B8" />
+          <rect x="52" y="4" width="6" height="1" fill="#FFD1B8" />
+          <rect x="59" y="7" width="1" height="21" fill="#FFD1B8" />
+          <rect x="52" y="6" width="2" height="22" fill="#FFE3D3" />
+          <rect x="57" y="6" width="2" height="22" fill="#F6BCA0" />
+          <!-- Espiral inferior derecha -->
+          <rect x="51" y="28" width="8" height="4" fill="#C96D51" />
+          <rect x="53" y="29" width="5" height="2" fill="#A65038" />
+          <rect x="54" y="29" width="2" height="1" fill="#F0A382" />
+          <rect x="52" y="32" width="6" height="1" fill="#C96D51" />
+
+          <!-- Cinta roja navideña -->
+          <rect x="13" y="16" width="38" height="4" fill="#C93B4B" />
+          <rect x="13" y="16" width="38" height="1" fill="#E65363" />
+          <rect x="13" y="19" width="38" height="1" fill="#9E2634" />
+
+          <!-- Sello de corazón pixelado en el centro -->
+          <g class="wax-heart">
+            <rect x="28" y="13" width="3" height="1" fill="#9E2634" />
+            <rect x="33" y="13" width="3" height="1" fill="#9E2634" />
+            <rect x="27" y="14" width="10" height="4" fill="#E84855" />
+            <rect x="28" y="13" width="3" height="2" fill="#E84855" />
+            <rect x="33" y="13" width="3" height="2" fill="#E84855" />
+            <rect x="31" y="14" width="2" height="1" fill="#E84855" />
+            <rect x="28" y="18" width="8" height="1" fill="#E84855" />
+            <rect x="29" y="19" width="6" height="1" fill="#E84855" />
+            <rect x="30" y="20" width="4" height="1" fill="#E84855" />
+            <rect x="31" y="21" width="2" height="1" fill="#C93B4B" />
+            <!-- Brillo del corazón -->
+            <rect x="28" y="14" width="2" height="1" fill="#FF9AA2" />
+            <rect x="28" y="15" width="1" height="1" fill="#FF9AA2" />
+          </g>
+        </svg>
+
+        <span class="pixel-btn primary-cta">Abrir carta ♥</span>
+      </button>
+
+      <p class="sealed-hint">Toca el pergamino para desenrollarlo</p>
+    </section>
+
+    <!-- ESTADO 2: Pergamino abierto vertical (inspirado en el pergamino izquierdo) -->
+    <article
+      id="letter-view"
+      class="letter-view"
+      aria-label="Carta de amor"
+      hidden
+    >
+      <div class="parchment-wrap">
+        <!-- Borde superior enrollado en melocotón claro -->
+        <svg
+          class="scroll-cap scroll-cap-top"
+          viewBox="0 0 80 14"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <!-- Parte del pergamino que sube detrás del doblez -->
+          <rect x="6" y="4" width="68" height="10" fill="#F0A382" />
+          <!-- Pequeña sombra lateral derecha en el arranque -->
+          <rect x="72" y="8" width="2" height="2" fill="#D98766" />
+
+          <!-- Sombra proyectada por el rollo superior sobre la hoja -->
+          <rect x="6" y="9" width="62" height="2" fill="#D88665" />
+          <rect x="6" y="11" width="58" height="1" fill="#E59574" />
+
+          <!-- Rollo superior saliente hacia la izquierda (exacto al diseño de referencia) -->
+          <rect x="2" y="2" width="64" height="7" fill="#FFD1B8" />
+          <rect x="4" y="1" width="60" height="1" fill="#FFD1B8" />
+          <rect x="1" y="4" width="1" height="5" fill="#FFD1B8" />
+          <rect x="4" y="2" width="58" height="2" fill="#FFE5D6" />
+          <!-- Muescas pixeladas en el borde inferior del doblez superior -->
+          <rect x="12" y="8" width="3" height="1" fill="#D88665" />
+          <rect x="28" y="8" width="2" height="1" fill="#D88665" />
+          <rect x="46" y="8" width="4" height="1" fill="#D88665" />
+          <rect x="63" y="4" width="3" height="5" fill="#F5B89B" />
+          <!-- Borde derecho del rollo uniéndose a la hoja -->
+          <rect x="66" y="3" width="6" height="3" fill="#F0A382" />
+          <rect x="66" y="3" width="2" height="6" fill="#D88665" />
+        </svg>
+
+        <!-- Cuerpo extensible del pergamino con bordes rasgados pixelados -->
+        <div class="scroll-body">
+          <div class="scroll-edge scroll-edge-left" aria-hidden="true"></div>
+
+          <div class="scroll-content">
+            <!-- Encabezado pixel art -->
+            <div class="letter-ornament" aria-hidden="true">
+              <svg viewBox="0 0 39 11" shape-rendering="crispEdges" class="ornament-svg">
+                <!-- Estrellita izquierda -->
+                <rect x="3" y="4" width="1" height="3" fill="#9E3B33" />
+                <rect x="2" y="5" width="3" height="1" fill="#9E3B33" />
+                <!-- Línea punteada izquierda -->
+                <rect x="8" y="5" width="2" height="1" fill="#C96D51" />
+                <rect x="12" y="5" width="2" height="1" fill="#C96D51" />
+                <!-- Corazón central -->
+                <rect x="17" y="2" width="2" height="1" fill="#C93B4B" />
+                <rect x="20" y="2" width="2" height="1" fill="#C93B4B" />
+                <rect x="16" y="3" width="7" height="3" fill="#D94452" />
+                <rect x="17" y="6" width="5" height="1" fill="#D94452" />
+                <rect x="18" y="7" width="3" height="1" fill="#D94452" />
+                <rect x="19" y="8" width="1" height="1" fill="#C93B4B" />
+                <rect x="17" y="3" width="1" height="1" fill="#FF9AA2" />
+                <!-- Línea punteada derecha -->
+                <rect x="25" y="5" width="2" height="1" fill="#C96D51" />
+                <rect x="29" y="5" width="2" height="1" fill="#C96D51" />
+                <!-- Estrellita derecha -->
+                <rect x="35" y="4" width="1" height="3" fill="#9E3B33" />
+                <rect x="34" y="5" width="3" height="1" fill="#9E3B33" />
+              </svg>
+            </div>
+
+            <p class="letter-date">24 DE DICIEMBRE</p>
+
+            <h2 class="letter-greeting reveal-line">Mi vida,</h2>
+
+            <div class="letter-paragraphs">
+              <p class="reveal-line">
+                Hoy, 24 de diciembre, quiero desearte lo mejor. Quiero que sepas
+                que, aunque estos días hemos estado un poco distantes, soy muy
+                consciente de que contigo quiero una vida hermosa, llena de
+                aventuras y cosas nuevas.
+              </p>
+
+              <p class="reveal-line">
+                Aunque a veces mi ansiedad me haga sentir mal y me desanime, mi
+                amor por ti es más fuerte. Hemos pasado por mucho y sé que todo
+                eso ha valido la pena. Más que una enseñanza, me has dado un
+                motivo para vivir.
+              </p>
+
+              <p class="letter-closing reveal-line">
+                ¡Feliz Navidad y feliz eternidad a mi lado!
+              </p>
+            </div>
+
+            <footer class="letter-footer reveal-line">
+              <div class="signature-divider" aria-hidden="true"></div>
+              <p class="letter-signature">Con todo mi amor ♥</p>
+            </footer>
+          </div>
+
+          <div class="scroll-edge scroll-edge-right" aria-hidden="true"></div>
+        </div>
+
+        <!-- Borde inferior con rizo terracota en la esquina derecha (exacto a la referencia) -->
+        <svg
+          class="scroll-cap scroll-cap-bottom"
+          viewBox="0 0 80 14"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <!-- Continuación inferior del pergamino con muescas pixeladas en el borde -->
+          <rect x="6" y="0" width="68" height="9" fill="#F0A382" />
+          <rect x="8" y="9" width="64" height="3" fill="#F0A382" />
+          <rect x="10" y="12" width="12" height="1" fill="#F0A382" />
+          <rect x="25" y="12" width="23" height="1" fill="#F0A382" />
+          <rect x="50" y="12" width="22" height="1" fill="#F0A382" />
+
+          <!-- Sombra suave de fondo debajo del pergamino -->
+          <rect x="11" y="13" width="63" height="1" fill="rgba(75, 32, 24, 0.14)" />
+
+          <!-- Esquina enrollada inferior derecha (terracota oscuro) -->
+          <rect x="70" y="5" width="9" height="6" fill="#C96D51" />
+          <rect x="72" y="4" width="6" height="1" fill="#C96D51" />
+          <rect x="71" y="11" width="7" height="2" fill="#C96D51" />
+          <rect x="72" y="12" width="5" height="1" fill="#A65038" />
+          <!-- Profundidad del rizo -->
+          <rect x="70" y="5" width="2" height="7" fill="#B55B42" />
+          <rect x="73" y="6" width="4" height="4" fill="#D87D60" />
+          <rect x="74" y="7" width="2" height="2" fill="#A65038" />
+        </svg>
+      </div>
+
+      <!-- Acciones debajo de la carta -->
+      <div class="letter-actions">
+        <button id="love-burst-btn" class="pixel-btn heart-btn" type="button">
+          Enviar un abrazo ♥
+        </button>
+        <button id="close-scroll-btn" class="pixel-btn ghost-btn" type="button">
+          Cerrar pergamino
+        </button>
+      </div>
+
+      <p id="hug-toast" class="hug-toast" role="status" aria-live="polite"></p>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
